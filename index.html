@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <!-- Pengaturan Meta Dasar -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Groupify Matrix - Final Build</title>
+
+    <!-- PWA (Progressive Web App) Manifest & Konfigurasi -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6C5CE7"/>
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png"> <!-- Ikon untuk iOS -->
+
+    <!-- Stylesheet Utama -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- BAGIAN 1: HEADER & HALAMAN UTAMA -->
+    <header id="home">
+        <div class="container hero-content">
+            <h1>Groupify Matrix</h1>
+            <p>Generator Kelompok dengan Layout Anti-Geser, Animasi Halus & Tema Digital.</p>
+            <a href="#app" class="cta-button">Mulai Proses</a>
+        </div>
+    </header>
+
+    <!-- BAGIAN 2: APLIKASI UTAMA -->
+    <main>
+        <section id="app">
+            <div class="container app-container">
+                <!-- Panel Kontrol (Input Pengguna) -->
+                <div class="controls-panel">
+                    <h2 class="panel-title">Panel Kontrol</h2>
+
+                    <!-- Tombol untuk memilih mode input -->
+                    <div class="control-group">
+                        <div class="input-mode-switcher">
+                            <button id="mode-auto-btn" class="active">Generate Nomor</button>
+                            <button id="mode-manual-btn">Input Nama/ID</button>
+                        </div>
+                    </div>
+
+                    <!-- Form untuk mode generate nomor otomatis -->
+                    <div id="auto-input-section" class="control-group">
+                        <div class="input-group">
+                            <label for="participant-count">Jumlah Peserta</label>
+                            <input type="number" id="participant-count" placeholder="Contoh: 30" min="2">
+                        </div>
+                        <div class="input-group">
+                            <label for="group-count">Jumlah Kelompok</label>
+                            <input type="number" id="group-count" placeholder="Contoh: 5" min="2">
+                        </div>
+                    </div>
+
+                    <!-- Form untuk mode input nama manual -->
+                    <div id="manual-input-section" class="hidden control-group">
+                        <div class="input-group">
+                            <label for="manual-participants">Daftar Peserta (satu per baris)</label>
+                            <textarea id="manual-participants" rows="7" placeholder="Project Alpha
+Tim Bravo
+Skuad Charlie"></textarea>
+                        </div>
+                         <div class="input-group">
+                            <label for="manual-group-count">Jumlah Kelompok</label>
+                            <input type="number" id="manual-group-count" placeholder="Contoh: 3" min="2">
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="action-buttons-grid control-group">
+                        <button id="setup-btn" class="main-action-btn">Buat Roda</button>
+                        <button id="instant-shuffle-btn" class="main-action-btn alt">Acak Langsung</button>
+                    </div>
+                    <button id="reset-btn" class="secondary-action-btn control-group">Reset Sistem</button>
+                </div>
+
+                <!-- Panel untuk Roda Putar & Hasil -->
+                <div class="wheel-results-panel">
+                    <!-- Wadah untuk Roda Putar -->
+                    <div class="wheel-container">
+                        <div class="wheel-pointer"></div>
+                        <canvas id="spin-wheel" width="500" height="500"></canvas>
+                        <button id="spin-btn" disabled>PUTAR</button>
+                    </div>
+                    <!-- Wadah untuk Hasil Pembagian Grup -->
+                    <div class="results-section">
+                        <h2>Hasil Alokasi Grup</h2>
+                        <div id="groups-container">
+                            <p class="placeholder">Hasil pengacakan akan ditampilkan di sini.</p>
+                        </div>
+                        <div id="result-actions" class="result-actions hidden">
+                            <button id="copy-btn">Salin Hasil</button>
+                            <button id="whatsapp-btn">Bagikan ke WhatsApp</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- BAGIAN 3: MODAL & NOTIFIKASI -->
+    <!-- Modal Konfirmasi Pilihan Roda Putar -->
+    <div id="confirmation-modal" class="modal-backdrop hidden">
+        <div class="modal-content">
+            <h3>Unit Terpilih:</h3>
+            <p id="modal-participant-name"></p>
+            <div class="modal-actions">
+                <button id="confirm-add-btn" class="modal-btn confirm">Alokasikan</button>
+                <button id="confirm-keep-btn" class="modal-btn cancel">Acak Ulang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wadah untuk Notifikasi Toast (untuk error, dll) -->
+    <div id="toast-container"></div>
+
+    <!-- BAGIAN 4: FOOTER -->
+    <footer>
+        <p id="footer-text"></p>
+        <div class="social-links">
+            <!-- Ganti href dengan link sosial media Anda yang sebenarnya -->
+            <a href="https://github.com/MasAdii" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10,0,0,0,2,12c0,4.42,2.87,8.17,6.84,9.5.5.09.68-.22.68-.48s0-.85,0-1.67c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61,1,.07,1.53,1.03,1.53,1.03.89,1.53,2.34,1.09,2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95,0-1.1.39-1.99,1.03-2.69-.1-.25-.45-1.27.1-2.65,0,0,.84-.27,2.75,1.02.79-.22,1.65-.33,2.5-.33s1.71.11,2.5.33c1.91-1.29,2.75-1.02,2.75-1.02.55,1.38.2,2.4.1,2.65.64.7,1.03,1.59,1.03,2.69,0,3.85-2.34,4.7-4.57,4.95.36.31.68.92.68,1.85s0,3.33,0,3.78.18.57.69.48A10,10,0,0,0,22,12,10,10,0,0,0,12,2Z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/masadi.anomali/#" target="_blank" rel="noopener noreferrer" aria-label="Instagram Profile">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2c-3.1,0-3.5,0-4.7,0.1-1.2,0.1-2.1,0.3-2.8,0.6-0.7,0.3-1.4,0.7-2,1.3s-1,1.3-1.3,2C0.3,7.4,0.2,8.3,0.1,9.5,0,10.7,0,11.1,0,12s0,1.3,0.1,2.5c0.1,1.2,0.3,2.1,0.6,2.8,0.3,0.7,0.7,1.4,1.3,2s1.3,1,2,1.3c0.7,0.3,1.6,0.5,2.8,0.6,1.2,0.1,1.6,0.1,4.7,0.1s3.5,0,4.7-0.1c1.2-0.1,2.1-0.3,2.8-0.6,0.7-0.3,1.4-0.7,2-1.3s1-1.3,1.3-2c0.3-0.7,0.5-1.6,0.6-2.8,0.1-1.2,0.1-1.6,0.1-4.7s0-3.5-0.1-4.7c-0.1-1.2-0.3-2.1-0.6-2.8-0.3-0.7-0.7-1.4-1.3-2s-1.3-1-2-1.3c-0.7-0.3-1.6-0.5-2.8-0.6C15.5,2,15.1,2,12,2Zm0,1.8c3.1,0,3.4,0,4.6,0.1,1.1,0,1.8,0.2,2.3,0.4,0.6,0.2,1,0.5,1.4,0.9,0.4,0.4,0.7,0.8,0.9,1.4,0.2,0.5,0.4,1.2,0.4,2.3,0.1,1.2,0.1,1.5,0.1,4.6s0,3.4-0.1,4.6c0,1.1-0.2,1.8-0.4,2.3-0.2,0.6-0.5,1-0.9,1.4s-0.8,0.7-1.4,0.9c-0.5,0.2-1.2,0.4-2.3,0.4-1.2,0.1-1.5,0.1-4.6,0.1s-3.4,0-4.6-0.1c-1.1,0-1.8-0.2-2.3-0.4-0.6-0.2-1-0.5-1.4-0.9s-0.7-0.8-0.9-1.4c-0.2-0.5-0.4-1.2-0.4-2.3-0.1-1.2-0.1-1.5-0.1-4.6s0-3.4,0.1-4.6c0-1.1,0.2-1.8,0.4-2.3,0.2-0.6,0.5,1,0.9-1.4s0.8-0.7,1.4-0.9c0.5-0.2,1.2-0.4,2.3-0.4C8.6,3.8,8.9,3.8,12,3.8ZM12,7.3c-2.6,0-4.7,2.1-4.7,4.7s2.1,4.7,4.7,4.7,4.7-2.1,4.7-4.7S14.6,7.3,12,7.3Zm0,7.6c-1.6,0-2.9-1.3-2.9-2.9s1.3-2.9,2.9-2.9,2.9,1.3,2.9,2.9-1.3,2.9-2.9,2.9ZM16.9,6.2c-0.7,0-1.3,0.6-1.3,1.3s0.6,1.3,1.3,1.3,1.3-0.6,1.3-1.3-0.6-1.3-1.3-1.3Z"/></svg>
+            </a>
+            <a href="https://masadii.github.io/portofolio/" target="_blank" rel="noopener noreferrer" aria-label="Personal Website">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,18a8,8,0,1,1,8-8A8,8,0,0,1,12,20Zm4-8.5a.5.5,0,0,1-.5.5H8.5a.5.5,0,0,1,0-1h7A.5.5,0,0,1,16,11.5ZM8.5,14a.5.5,0,0,1,0-1h7a.5.5,0,0,1,0,1Z"/></svg>
+            </a>
+        </div>
+    </footer>
+    
+    <!-- JavaScript Utama -->
+    <script src="script.js"></script>
+    <!-- Pendaftaran Service Worker (untuk PWA) -->
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js')
+            .then(reg => console.log('SW Registered!', reg))
+            .catch(err => console.log('SW Registration Failed:', err));
+        });
+      }
+    </script>
+</body>
+</html>

@@ -1,0 +1,539 @@
+/* =================================== */
+/* === BAGIAN 1: PENGATURAN GLOBAL === */
+/* =================================== */
+
+/* Import Font dari Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Variabel Warna & Desain untuk kemudahan modifikasi */
+:root {
+    --primary-color: #6C5CE7;
+    --dark-color: #1a1a2e;
+    --light-color: #ffffff;
+    --secondary-dark: #24243e;
+    --border-color: #4a4a68;
+    --success-color: #2ECC71;
+    --danger-color: #E74C3C;
+    --alt-purple: #A29BFE;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+    --glow-color: rgba(108, 92, 231, 0.5);
+    --grid-color: rgba(162, 155, 254, 0.1);
+}
+
+/* Reset & Gaya Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-color);
+    color: var(--light-color);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+/* Solusi total anti-geser di mobile saat modal aktif */
+body.modal-active {
+    position: fixed;
+    overflow-y: scroll;
+    width: 100%;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =================================== */
+/* === BAGIAN 2: HEADER & HALAMAN UTAMA === */
+/* =================================== */
+
+/* Header dengan Background Animasi Cyber */
+#home {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    background-color: var(--dark-color);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efek grid digital pada background header */
+#home::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: moveGrid 250s linear infinite;
+    z-index: 0;
+}
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 1000px 500px; }
+}
+
+.hero-content {
+    z-index: 1; /* Agar di atas background grid */
+    animation: popIn 1s ease-out;
+}
+
+#home h1 {
+    font-size: 4.5rem;
+    text-shadow: 0 4px 15px var(--shadow-color);
+}
+
+#home p {
+    font-size: 1.5rem;
+    max-width: 600px;
+    margin: 1rem auto 2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--primary-color);
+    color: var(--light-color);
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 5px 20px var(--glow-color);
+}
+
+.cta-button:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px var(--glow-color);
+}
+
+/* =================================== */
+/* === BAGIAN 3: LAYOUT APLIKASI === */
+/* =================================== */
+
+#app {
+    padding: 5rem 0;
+}
+
+.app-container {
+    display: flex;
+    gap: 3rem;
+    align-items: flex-start;
+}
+
+/* --- Panel Kontrol (Kiri) --- */
+.controls-panel {
+    flex: 1;
+    background: var(--secondary-dark);
+    padding: 2.5rem;
+    border-radius: 16px;
+    position: sticky; /* Agar tetap di layar saat scroll */
+    top: 2rem;
+    box-shadow: 0 10px 30px var(--shadow-color);
+}
+
+.panel-title {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary-color);
+}
+
+/* Animasi staggered untuk elemen di panel kontrol */
+.control-group {
+    opacity: 0;
+    animation: slideInUp 0.6s ease-out forwards;
+    margin-bottom: 1.5rem;
+}
+.controls-panel .control-group:nth-child(2) { animation-delay: 0.1s; }
+.controls-panel .control-group:nth-child(3) { animation-delay: 0.2s; }
+.controls-panel .control-group:nth-child(4) { animation-delay: 0.3s; }
+.controls-panel .control-group:nth-child(5) { animation-delay: 0.4s; }
+
+/* Styling untuk form input */
+.input-mode-switcher {
+    display: flex;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.input-mode-switcher button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    background: transparent;
+    color: var(--light-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-mode-switcher button.active {
+    background: var(--primary-color);
+    font-weight: 600;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--alt-purple);
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    background: var(--dark-color);
+    color: var(--light-color);
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px var(--glow-color);
+    outline: none;
+}
+
+.input-group textarea {
+    resize: vertical;
+}
+
+/* Styling untuk tombol aksi */
+.action-buttons-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.main-action-btn,
+.secondary-action-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.main-action-btn {
+    background-color: var(--primary-color);
+    color: var(--light-color);
+}
+.main-action-btn.alt {
+    background-color: var(--success-color);
+}
+.main-action-btn:hover:not(:disabled) {
+    filter: brightness(1.2);
+    transform: translateY(-3px);
+}
+.main-action-btn:active:not(:disabled) {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.secondary-action-btn {
+    background: none;
+    border: 2px solid var(--danger-color);
+    color: var(--danger-color);
+}
+.secondary-action-btn:hover {
+    background: var(--danger-color);
+    color: var(--light-color);
+}
+
+/* --- Panel Roda & Hasil (Kanan) --- */
+.wheel-results-panel {
+    flex: 2;
+}
+
+.wheel-container {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto 2rem;
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.wheel-pointer {
+    position: absolute;
+    top: -15px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    transform: translateX(-50%);
+    border-left: 25px solid transparent;
+    border-right: 25px solid transparent;
+    border-top: 40px solid var(--primary-color);
+    z-index: 10;
+    filter: drop-shadow(0 -3px 3px var(--shadow-color));
+    transition: transform 0.3s ease;
+}
+
+/* Menerapkan animasi glow pada pointer saat berputar */
+.wheel-container.is-spinning .wheel-pointer {
+    animation: pulseGlow 1.5s ease-in-out infinite;
+}
+
+#spin-wheel {
+    width: 100%;
+    height: 100%;
+    transition: transform 8s cubic-bezier(0.2, 1, 0.3, 1); /* Transisi putaran yang halus */
+    border-radius: 50%;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.5), inset 0 0 20px rgba(0,0,0,0.3);
+}
+
+#spin-btn {
+    position: absolute;
+    width: 20%; height: 20%;
+    max-width: 100px; max-height: 100px;
+    border-radius: 50%;
+    background: var(--light-color); color: var(--primary-color);
+    border: 6px solid var(--light-color);
+    box-shadow: 0 0 15px var(--shadow-color);
+    font-weight: 700; font-size: 1.7rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    z-index: 5;
+    /* Flexbox untuk centering teks yang sempurna */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    line-height: 1;
+    padding-top: 2px;
+}
+#spin-btn:hover:not(:disabled) { transform: scale(1.1); }
+#spin-btn:disabled { background: #999; color: #555; cursor: not-allowed; transform: scale(1); }
+
+/* --- Bagian Hasil --- */
+.results-section {
+    width: 100%;
+    background: var(--secondary-dark);
+    padding: 2.5rem;
+    border-radius: 16px;
+}
+.results-section h2 { text-align: center; margin-bottom: 2rem; }
+
+#groups-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.group-card {
+    background: var(--dark-color);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border-left: 5px solid var(--primary-color);
+    opacity: 0;
+    animation: popIn 0.5s ease forwards;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.group-card:hover { transform: translateY(-8px); box-shadow: 0 12px 25px var(--shadow-color); }
+.group-card h3 { margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border-color); }
+.group-card ul { list-style: none; }
+.group-card li { padding: 5px 0; opacity: 0; animation: fadeInListItem 0.5s ease forwards; }
+
+.result-actions {
+    margin-top: 2.5rem;
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.result-actions button {
+    background: var(--primary-color);
+    color: var(--light-color);
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.result-actions button:hover { filter: brightness(1.2); transform: scale(1.05); }
+
+/* =================================== */
+/* === BAGIAN 4: MODAL & NOTIFIKASI === */
+/* =================================== */
+
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 26, 46, 0.7);
+    backdrop-filter: blur(8px); /* Efek blur pada background */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: fadeIn 0.3s ease forwards;
+}
+
+.modal-content {
+    background: var(--secondary-dark);
+    padding: 3rem;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 40px var(--shadow-color);
+    transform: scale(0.7);
+    animation: popIn 0.4s cubic-bezier(0.2, 1, 0.3, 1) forwards;
+}
+
+#modal-participant-name {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin: 1rem 0 2rem;
+    background: var(--dark-color);
+    padding: 1rem 2rem;
+    border-radius: 12px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+}
+
+.modal-btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.modal-btn.confirm { background-color: var(--success-color); color: white; }
+.modal-btn.cancel { background-color: var(--danger-color); color: white; }
+.modal-btn:hover { filter: brightness(1.2); transform: translateY(-3px); }
+.modal-btn:active { transform: translateY(-1px) scale(0.98); }
+
+/* Notifikasi Toast */
+#toast-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 2000; /* Harus di atas segalanya */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: var(--danger-color);
+    color: var(--light-color);
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    font-weight: 600;
+    opacity: 0;
+    transform: translateX(100%);
+    animation: toast-in 0.5s ease forwards;
+}
+
+.toast.removing {
+    animation: toast-out 0.5s ease forwards;
+}
+
+/* Highlight Input Error */
+.input-error {
+    border: 2px solid var(--danger-color) !important;
+    animation: shake 0.5s ease;
+}
+
+/* =================================== */
+/* === BAGIAN 5: FOOTER === */
+/* =================================== */
+
+footer {
+    text-align: center;
+    padding: 2.5rem;
+    margin-top: 4rem;
+    background: #11111f;
+    border-top: 1px solid var(--border-color);
+}
+
+.social-links {
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.social-links a {
+    color: var(--alt-purple);
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.social-links a:hover {
+    color: var(--light-color);
+    transform: translateY(-3px) scale(1.05);
+}
+
+.social-links svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* =================================== */
+/* === BAGIAN 6: ANIMASI & RESPONSIVE === */
+/* =================================== */
+
+.hidden { display: none !important; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.7); } to { opacity: 1; transform: scale(1); } }
+@keyframes fadeInListItem { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulseGlow { 0%, 100% { filter: drop-shadow(0 -3px 3px var(--shadow-color)); } 50% { filter: drop-shadow(0 -4px 12px var(--primary-color)); } }
+@keyframes toast-in { to { opacity: 1; transform: translateX(0); } }
+@keyframes toast-out { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100%); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); } 20%, 40%, 60%, 80% { transform: translateX(5px); } }
+
+/* Media Queries untuk Tablet & Mobile */
+@media (max-width: 992px) {
+    .app-container { flex-direction: column; }
+    .controls-panel { width: 100%; position: static; }
+}
+@media (max-width: 768px) {
+    #home h1 { font-size: 3rem; }
+    #home p { font-size: 1.2rem; }
+    .container { width: 95%; }
+    .controls-panel, .results-section { padding: 1.5rem; }
+    .modal-content { padding: 1.5rem; width: 90%; }
+    #modal-participant-name { font-size: 1.8rem; }
+}
+@media (max-width: 480px) {
+    body { line-height: 1.6; }
+    #home h1 { font-size: 2.5rem; }
+    #home p { font-size: 1rem; }
+    .action-buttons-grid { grid-template-columns: 1fr; }
+    .wheel-pointer { border-left-width: 18px; border-right-width: 18px; border-top-width: 30px; }
+    #spin-btn { font-size: 1.5rem; }
+}
